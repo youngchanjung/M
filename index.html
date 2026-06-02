@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>우주 최강 구구단 대모험! 🚀</title>
+  <!-- 구글 폰트 적용: 귀여운 감자꽃(Gamja Flower)과 주아(Jua) 폰트 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gamja+Flower&family=Jua&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 꽃가루 효과를 위한 캔버스 -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="game-container">
+    
+    <!-- ================= 메인 시작 화면 ================= -->
+    <div id="screen-start" class="screen active">
+      <h1 class="game-title">
+        <span class="word bounce-1">우</span>
+        <span class="word bounce-2">주</span>
+        <span class="word bounce-3">최</span>
+        <span class="word bounce-4">강</span>
+        <br>
+        <span class="word bounce-5">구</span>
+        <span class="word bounce-6">구</span>
+        <span class="word bounce-7">단</span>
+        <span class="word bounce-8">대</span>
+        <span class="word bounce-9">모</span>
+        <span class="word bounce-10">험</span>
+        <span class="emoji">🚀</span>
+      </h1>
+      
+      <p class="subtitle">나만의 우주 영웅을 고르고 구구단 괴물을 물리치자!</p>
+
+      <!-- 캐릭터 선택 영역 -->
+      <div class="character-selection">
+        <h3>1. 영웅 캐릭터 선택!</h3>
+        <div class="character-options">
+          <div class="char-card selected" data-char="bunny">
+            <div class="char-svg-container">
+              <!-- 분홍 토끼 -->
+              <svg viewBox="0 0 100 100" class="char-svg">
+                <!-- 귀 -->
+                <ellipse cx="35" cy="25" rx="8" ry="22" fill="#FFB7B2" transform="rotate(-10 35 25)"/>
+                <ellipse cx="35" cy="25" rx="4" ry="15" fill="#FFD1DC" transform="rotate(-10 35 25)"/>
+                <ellipse cx="65" cy="25" rx="8" ry="22" fill="#FFB7B2" transform="rotate(10 65 25)"/>
+                <ellipse cx="65" cy="25" rx="4" ry="15" fill="#FFD1DC" transform="rotate(10 65 25)"/>
+                <!-- 얼굴 -->
+                <circle cx="50" cy="60" r="25" fill="#FFB7B2"/>
+                <!-- 눈 -->
+                <circle cx="42" cy="55" r="3.5" fill="#2D2D2D"/>
+                <circle cx="43" cy="54" r="1" fill="#FFFFFF"/>
+                <circle cx="58" cy="55" r="3.5" fill="#2D2D2D"/>
+                <circle cx="59" cy="54" r="1" fill="#FFFFFF"/>
+                <!-- 볼 터치 -->
+                <circle cx="36" cy="62" r="4" fill="#FF8B94" opacity="0.6"/>
+                <circle cx="64" cy="62" r="4" fill="#FF8B94" opacity="0.6"/>
+                <!-- 코/입 -->
+                <path d="M 48 60 Q 50 62 52 60" stroke="#2D2D2D" stroke-width="2" fill="none"/>
+                <path d="M 48 63 Q 50 65 52 63" stroke="#2D2D2D" stroke-width="1.5" fill="none"/>
+                <!-- 우주 헬멧 효과 -->
+                <circle cx="50" cy="55" r="35" stroke="rgba(255,255,255,0.6)" stroke-width="2" fill="rgba(173,216,230,0.15)"/>
+                <path d="M 22 40 Q 30 25 50 25" stroke="rgba(255,255,255,0.8)" stroke-width="2" fill="none"/>
+              </svg>
+            </div>
+            <span>핑키 바니</span>
+          </div>
+
+          <div class="char-card" data-char="chick">
+            <div class="char-svg-container">
+              <!-- 불꽃 병아리 -->
+              <svg viewBox="0 0 100 100" class="char-svg">
+                <!-- 날개 -->
+                <ellipse cx="23" cy="65" rx="7" ry="12" fill="#FFE57F" transform="rotate(-30 23 65)"/>
+                <ellipse cx="77" cy="65" rx="7" ry="12" fill="#FFE57F" transform="rotate(30 77 65)"/>
+                <!-- 몸통 -->
+                <circle cx="50" cy="60" r="26" fill="#FFF59D"/>
+                <!-- 앞머리 깃털 -->
+                <path d="M 50 34 Q 46 22 50 20 Q 54 22 50 34" fill="#FFB74D"/>
+                <!-- 눈 -->
+                <circle cx="40" cy="55" r="4" fill="#2D2D2D"/>
+                <circle cx="41" cy="53" r="1.2" fill="#FFFFFF"/>
+                <circle cx="60" cy="55" r="4" fill="#2D2D2D"/>
+                <circle cx="61" cy="53" r="1.2" fill="#FFFFFF"/>
+                <!-- 부리 -->
+                <polygon points="46,60 54,60 50,67" fill="#FFB74D"/>
+                <!-- 볼 터치 -->
+                <circle cx="33" cy="60" r="3.5" fill="#FF8A80" opacity="0.7"/>
+                <circle cx="67" cy="60" r="3.5" fill="#FF8A80" opacity="0.7"/>
+                <!-- 우주 헬멧 -->
+                <circle cx="50" cy="55" r="35" stroke="rgba(255,255,255,0.6)" stroke-width="2" fill="rgba(173,216,230,0.15)"/>
+                <path d="M 22 40 Q 30 25 50 25" stroke="rgba(255,255,255,0.8)" stroke-width="2" fill="none"/>
+              </svg>
+            </div>
+            <span>썬더 병아리</span>
+          </div>
+
+          <div class="char-card" data-char="dino">
+            <div class="char-svg-container">
+              <!-- 아기 디노 -->
+              <svg viewBox="0 0 100 100" class="char-svg">
+                <!-- 공룡 뿔/돌기 -->
+                <polygon points="50,22 42,32 58,32" fill="#AED9E0"/>
+                <polygon points="32,30 26,40 38,40" fill="#AED9E0" transform="rotate(-20 32 30)"/>
+                <polygon points="68,30 74,40 62,40" fill="#AED9E0" transform="rotate(20 68 30)"/>
+                <!-- 얼굴 -->
+                <circle cx="50" cy="60" r="26" fill="#B3F2C9"/>
+                <!-- 눈 -->
+                <circle cx="41" cy="54" r="4" fill="#2D2D2D"/>
+                <circle cx="42" cy="52" r="1.2" fill="#FFFFFF"/>
+                <circle cx="59" cy="54" r="4" fill="#2D2D2D"/>
+                <circle cx="60" cy="52" r="1.2" fill="#FFFFFF"/>
+                <!-- 콧구멍 -->
+                <circle cx="47" cy="62" r="1.5" fill="#7BC676"/>
+                <circle cx="53" cy="62" r="1.5" fill="#7BC676"/>
+                <!-- 미소 -->
+                <path d="M 45 68 Q 50 72 55 68" stroke="#2D2D2D" stroke-width="2" fill="none"/>
+                <!-- 볼 터치 -->
+                <circle cx="34" cy="59" r="3.5" fill="#FF8B94" opacity="0.6"/>
+                <circle cx="66" cy="59" r="3.5" fill="#FF8B94" opacity="0.6"/>
+                <!-- 우주 헬멧 -->
+                <circle cx="50" cy="55" r="35" stroke="rgba(255,255,255,0.6)" stroke-width="2" fill="rgba(173,216,230,0.15)"/>
+                <path d="M 22 40 Q 30 25 50 25" stroke="rgba(255,255,255,0.8)" stroke-width="2" fill="none"/>
+              </svg>
+            </div>
+            <span>초록 디노</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 구구단 단 선택 영역 -->
+      <div class="stage-selection">
+        <h3>2. 마스터할 구구단 선택!</h3>
+        <div class="dan-buttons">
+          <button class="dan-btn" data-dan="2">2단</button>
+          <button class="dan-btn" data-dan="3">3단</button>
+          <button class="dan-btn" data-dan="4">4단</button>
+          <button class="dan-btn" data-dan="5">5단</button>
+          <button class="dan-btn" data-dan="6">6단</button>
+          <button class="dan-btn" data-dan="7">7단</button>
+          <button class="dan-btn" data-dan="8">8단</button>
+          <button class="dan-btn" data-dan="9">9단</button>
+          <button class="dan-btn active" data-dan="random">섞어서 전체 ⚡</button>
+        </div>
+      </div>
+
+      <!-- 게임 시작 버튼 -->
+      <button id="btn-start-game" class="main-action-btn">모험 출발! 🌟</button>
+    </div>
+
+    <!-- ================= 게임 플레이 화면 ================= -->
+    <div id="screen-game" class="screen">
+      <!-- 상단 바: 하트 & 스코어 & 문제 진행도 -->
+      <div class="game-header">
+        <div class="progress-indicator">문제 <span id="current-question-num">1</span> / 10</div>
+        <div class="lives-container">
+          <span class="life-heart filled" id="heart-1">❤️</span>
+          <span class="life-heart filled" id="heart-2">❤️</span>
+          <span class="life-heart filled" id="heart-3">❤️</span>
+        </div>
+        <div class="score-display">점수: <span id="game-score">0</span></div>
+      </div>
+
+      <!-- 진행률 바 -->
+      <div class="progress-bar-container">
+        <div id="progress-bar-fill" style="width: 10%;"></div>
+      </div>
+
+      <!-- 게임 대결 스테이지 -->
+      <div class="battle-stage">
+        <!-- 우리 캐릭터 -->
+        <div class="stage-hero" id="game-hero-render">
+          <!-- 여기에 선택한 캐릭터의 SVG가 JS에 의해 삽입됨 -->
+        </div>
+
+        <!-- 문제 말풍선 -->
+        <div class="speech-bubble-wrapper">
+          <div class="speech-bubble">
+            <span id="question-text">5 × 7 = ?</span>
+          </div>
+        </div>
+
+        <!-- 몬스터 캐릭터 -->
+        <div class="stage-monster" id="game-monster-render">
+          <svg viewBox="0 0 100 100" class="monster-svg">
+            <!-- 뿔 -->
+            <path d="M 30 20 L 40 35 L 25 35 Z" fill="#D4A5A5"/>
+            <path d="M 70 20 L 60 35 L 75 35 Z" fill="#D4A5A5"/>
+            <!-- 몸뚱아리 -->
+            <ellipse cx="50" cy="55" rx="30" ry="25" fill="#E2F0CB"/>
+            <circle cx="50" cy="40" r="15" fill="#E2F0CB"/>
+            <!-- 눈(외눈박이) -->
+            <circle cx="50" cy="42" r="8" fill="#FFFFFF" stroke="#FF9AA2" stroke-width="2"/>
+            <circle cx="50" cy="42" r="3.5" fill="#2D2D2D" id="monster-pupil"/>
+            <circle cx="52" cy="40" r="1" fill="#FFFFFF"/>
+            <!-- 입 -->
+            <path d="M 42 62 Q 50 55 58 62" stroke="#2D2D2D" stroke-width="2" fill="none" id="monster-mouth"/>
+            <!-- 이빨 -->
+            <polygon points="45,60 48,60 46.5,64" fill="#FFFFFF"/>
+            <polygon points="52,60 55,60 53.5,64" fill="#FFFFFF"/>
+          </svg>
+          <div class="monster-label">구구단 몬스터</div>
+        </div>
+      </div>
+
+      <!-- 선택지 버튼 그리드 (4지선다) -->
+      <div class="choices-grid">
+        <button class="choice-btn" id="choice-0">?</button>
+        <button class="choice-btn" id="choice-1">?</button>
+        <button class="choice-btn" id="choice-2">?</button>
+        <button class="choice-btn" id="choice-3">?</button>
+      </div>
+
+      <!-- 효과 피드백 팝업 (딩동댕/땡!) -->
+      <div id="feedback-toast" class="feedback-toast">
+        <span id="feedback-emoji">🎉</span>
+        <span id="feedback-text">정답이야!</span>
+      </div>
+    </div>
+
+    <!-- ================= 결과 스크린 ================= -->
+    <div id="screen-result" class="screen">
+      <h1 class="result-title">🌟 모험 종료! 🌟</h1>
+      
+      <div class="result-card">
+        <div id="result-hero-render" class="result-hero-show">
+          <!-- 캐릭터 SVG 들어갈 곳 -->
+        </div>
+
+        <div class="result-stats">
+          <p class="final-score-lbl">최종 점수</p>
+          <p class="final-score-val"><span id="result-score">100</span> 점</p>
+          
+          <div class="rank-container">
+            <span class="rank-badge">획득 칭호</span>
+            <h2 id="result-rank-title">구구단 킹왕짱 👑</h2>
+            <p id="result-rank-desc">모든 문제를 번개처럼 맞춰버렸어! 넌 진정한 구구단 천재야!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button id="btn-restart" class="main-action-btn">다시 도전하기 🔄</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
